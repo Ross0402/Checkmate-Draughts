@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Play checkers against an unbeatable Minimax-powered AI, built with HTML5 Canvas and vanilla JavaScript." />
+  <meta name="theme-color" content="#14110f" />
+  <title>Checkmate Draughts &mdash; Player vs. Unbeatable AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <div class="table-surface">
+
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&#9823;</span>
+        <div class="brand-text">
+          <h1>Checkmate&nbsp;Draughts</h1>
+          <p class="brand-sub">Player vs. Unbeatable AI</p>
+        </div>
+      </div>
+
+      <div class="hud" role="status" aria-live="polite">
+        <div class="hud-item turn-indicator" id="turnIndicator">
+          <span class="coin" id="turnCoin" aria-hidden="true"></span>
+          <span class="hud-label" id="statusText">Press Start to Begin</span>
+        </div>
+        <div class="hud-item score-board" aria-label="Captured pieces">
+          <div class="score-cell">
+            <span class="score-dot player-dot" aria-hidden="true"></span>
+            <span id="playerCaptures">0</span>
+          </div>
+          <div class="score-divider">&mdash;</div>
+          <div class="score-cell">
+            <span id="aiCaptures">0</span>
+            <span class="score-dot ai-dot" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button id="newGameBtn" class="btn btn-ghost" type="button">New Game</button>
+        <button id="muteBtn" class="btn btn-icon" type="button" aria-pressed="false" aria-label="Mute audio">
+          <span id="muteIcon">&#128266;</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="board-arena">
+      <div class="board-frame">
+        <canvas id="board" width="640" height="640" role="img" aria-label="Checkers board"></canvas>
+
+        <div class="overlay" id="startOverlay">
+          <div class="overlay-card">
+            <span class="overlay-eyebrow">Wood &amp; Brass Table &mdash; No. 04</span>
+            <h2>Take the first move.</h2>
+            <p>You play the light pieces. The engine searches up to eight plies ahead with alpha&ndash;beta pruning &mdash; it does not blunder.</p>
+            <button id="startBtn" class="btn btn-primary" type="button">Start Game / Enable Audio</button>
+            <p class="overlay-note">Browsers block sound until you interact &mdash; this click also unlocks the music and effects.</p>
+          </div>
+        </div>
+
+        <div class="overlay overlay--result" id="resultOverlay" hidden>
+          <div class="overlay-card">
+            <span class="overlay-eyebrow" id="resultEyebrow">Game Over</span>
+            <h2 id="resultTitle">&mdash;</h2>
+            <p id="resultBody"></p>
+            <button id="playAgainBtn" class="btn btn-primary" type="button">Play Again</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <h3>Match Log</h3>
+        <ol id="moveLog" class="move-log" aria-live="polite"></ol>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <p>Forced captures enforced &middot; Kings crowned on the back row &middot; Depth-6&ndash;8 Minimax with alpha&ndash;beta pruning</p>
+    </footer>
+  </div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
