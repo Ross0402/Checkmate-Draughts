@@ -769,18 +769,17 @@ class GameController {
 
     this.startBtn.addEventListener("click", () => {
       this.audio.unlock();
-      this.startOverlay.hidden = true;
-      this.startOverlay.style.display = "none";
+      this._hideOverlay(this.startOverlay);
     });
 
     this.playAgainBtn.addEventListener("click", () => {
-      this.resultOverlay.hidden = true;
+      this._hideOverlay(this.resultOverlay);
       this._resetState();
       this.renderer.draw(this.board);
     });
 
     this.newGameBtn.addEventListener("click", () => {
-      this.resultOverlay.hidden = true;
+      this._hideOverlay(this.resultOverlay);
       this._resetState();
       this.renderer.draw(this.board);
     });
@@ -790,6 +789,16 @@ class GameController {
       this.muteBtn.setAttribute("aria-pressed", String(muted));
       this.muteIcon.textContent = muted ? "\u{1F507}" : "\u{1F50A}";
     });
+  }
+
+  _hideOverlay(el) {
+    el.hidden = true;
+    el.style.display = "none";
+  }
+
+  _showOverlay(el) {
+    el.hidden = false;
+    el.style.display = "flex";
   }
 
   _setStatus(text, activePlayer) {
@@ -914,7 +923,7 @@ class GameController {
     this.resultBody.textContent = playerWon
       ? "A rare result against an 8-ply search — well played."
       : "Every line was calculated several moves deep. Try again with a fresh opening.";
-    this.resultOverlay.hidden = false;
+    this._showOverlay(this.resultOverlay);
   }
 
   _updateScoreboard() {

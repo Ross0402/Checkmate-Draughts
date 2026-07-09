@@ -333,6 +333,12 @@ body {
   z-index: 5;
 }
 
+/* The [hidden] attribute must win over the .overlay display:flex rule above —
+   without this, toggling `.hidden = true` in JS has no visible effect. */
+.overlay[hidden] {
+  display: none !important;
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
